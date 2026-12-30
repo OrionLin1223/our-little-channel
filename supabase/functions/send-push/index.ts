@@ -36,6 +36,8 @@ function json(body: unknown, status = 200): Response {
 // 新版專案注入 SUPABASE_SECRET_KEYS / SUPABASE_PUBLISHABLE_KEYS（JSON 物件），
 // 舊版注入 SUPABASE_SERVICE_ROLE_KEY / SUPABASE_ANON_KEY，兩種都支援。
 function envKey(jsonName: string, legacyName: string): string {
+  const legacy = Deno.env.get(legacyName);
+  if (legacy) return legacy;
   const raw = Deno.env.get(jsonName);
   if (raw) {
     try {

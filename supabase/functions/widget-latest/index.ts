@@ -11,6 +11,8 @@ import { createClient } from "npm:@supabase/supabase-js@2.120.1";
 // 新版專案注入 SUPABASE_SECRET_KEYS（JSON 物件），
 // 舊版注入 SUPABASE_SERVICE_ROLE_KEY，兩種都支援。
 function serviceKey(): string {
+  const legacy = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
+  if (legacy) return legacy;
   const raw = Deno.env.get("SUPABASE_SECRET_KEYS");
   if (raw) {
     try {
