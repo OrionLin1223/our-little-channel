@@ -129,8 +129,20 @@ Deno.serve(async (req: Request) => {
     try {
       const { publicKey } = await getOrCreateVapid(admin);
       return json({ publicKey });
-    } catch {
-      return json({ error: "vapid_unavailable" }, 500);
+    } catch (e) {
+      const err = e as { message?: string; code?: string; details?: string; hint?: string };
+      return json({
+        error: "vapid_unavailable",
+        detail: err?.message ?? String(e),
+        code: err?.code ?? null,
+        hint: err?.hint ?? null,
+        env: {
+          hasLegacyService: !!Deno.env.get("SUPABASE_SERVICE_ROLE_KEY"),
+          hasSecretKeys: !!Deno.env.get("SUPABASE_SECRET_KEYS"),
+          serviceKeyKind: serviceKey.startsWith("sb_") ? "sb" : serviceKey.startsWith("eyJ") ? "jwt" : "other",
+          serviceKeyLen: serviceKey.length,
+        },
+      }, 500);
     }
   }
   if (req.method !== "POST") return json({ error: "method_not_allowed" }, 405);

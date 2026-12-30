@@ -65,7 +65,7 @@ Deno.serve(async (req: Request) => {
     .eq("token_hash", tokenHash)
     .maybeSingle();
 
-  if (error) return json({ error: "lookup_failed" }, 500);
+  if (error) return json({ error: "lookup_failed", detail: error.message, code: error.code ?? null, hint: error.hint ?? null }, 500);
   if (!data || !data.enabled) return json({ error: "invalid_token" }, 401);
 
   return json({
