@@ -1,0 +1,850 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="桃園台中">
+<meta name="theme-color" content="#27365c">
+<title>桃園－台中，我們的小通道</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#cfe4f7;--bg2:#ffe3dc;--card:#fffdfb;--ink:#1d2a4d;--sub:#3d4a70;--love:#c21847;--line:#7d8db3;--tape:#ffd98ecc;--ok:#0b6e2f;--warn:#8a4b00}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141a38;--bg2:#3a2444;--card:#252c4d;--ink:#f5f2ff;--sub:#ccd0ea;--love:#ff8fab;--line:#8b96c4;--tape:#c9a45c99;--ok:#7be495;--warn:#ffcf87}}
+*{box-sizing:border-box;margin:0}
+body{font-family:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);min-height:100vh;padding:calc(20px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));max-width:480px;margin:auto}
+.route{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}
+.rail{flex:1;border-top:4px dotted var(--line);position:relative}
+.rail span{position:absolute;top:-22px;font-size:26px;animation:ride 6s ease-in-out infinite alternate}
+@keyframes ride{from{left:0;transform:scaleX(-1)}49%{transform:scaleX(-1)}to{left:calc(100% - 30px);transform:scaleX(-1)}}
+#count{margin:18px 0 22px;padding:14px;text-align:center;font-size:30px;font-weight:700;background:var(--card);border:3px dashed var(--love);border-radius:14px;color:var(--love)}
+.photos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.photo{aspect-ratio:3/4;background:var(--card);border-radius:4px;display:grid;place-items:center;color:var(--sub);position:relative;transform:rotate(-3deg);box-shadow:0 8px 18px #1b204033;font-weight:700}
+.photo+.photo{transform:rotate(3deg)}
+.photo::before{content:"";position:absolute;top:-9px;width:56px;height:20px;background:var(--tape);z-index:1}
+.photo img{position:absolute;inset:8px 8px 36px;width:calc(100% - 16px);height:calc(100% - 44px);object-fit:cover}
+.photo b{position:absolute;bottom:6px}
+.row{display:flex;gap:8px;margin-top:14px;align-items:center}
+button,.btn,input{font:inherit;border:2px solid var(--line);border-radius:99px;padding:11px 16px;background:var(--card);color:var(--ink)}
+button,.btn{cursor:pointer;text-align:center;font-weight:700}
+button:active,.btn:active{transform:scale(.96)}
+button:focus-visible,input:focus-visible,.btn:focus-within{outline:3px solid var(--ink);outline-offset:2px}
+button:disabled{opacity:.55;cursor:wait}
+.love{background:var(--love);border-color:var(--love);color:#fff}
+@media(prefers-color-scheme:dark){.love{color:#2a0a16}}
+.grow{flex:1;min-width:0}
+.moods button{flex:1;padding:8px 2px;font-size:14px}
+#notes{margin-top:20px;display:flex;flex-direction:column;gap:10px}
+.n{background:var(--card);border:2px solid var(--line);padding:10px 15px;border-radius:18px 18px 18px 4px;max-width:80%;align-self:flex-start;overflow-wrap:anywhere}
+.n.me{align-self:flex-end;background:var(--love);border-color:var(--love);color:#fff;border-radius:18px 18px 4px 18px}
+@media(prefers-color-scheme:dark){.n.me{color:#2a0a16}}
+.n small{display:block;font-size:12px;font-weight:700;opacity:.85}
+.heart{position:fixed;bottom:0;font-size:36px;color:var(--love);animation:up 2.2s ease-out forwards;pointer-events:none;z-index:5}
+@keyframes up{to{transform:translateY(-80vh) rotate(25deg);opacity:0}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:16px;margin-top:18px}
+.card h3{font-size:19px;margin-bottom:8px}
+.card p,.card li{line-height:1.65;color:var(--ink)}
+.card ol{padding-left:1.4em}
+.card .sub{color:var(--sub);font-size:14px}
+#setup{position:fixed;inset:0;background:linear-gradient(var(--bg),var(--bg2));display:grid;place-content:center;gap:12px;padding:24px;z-index:10;text-align:center;overflow:auto}
+#setup[hidden]{display:none}
+#setup .box{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:22px;width:min(92vw,400px);display:grid;gap:12px}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.roles button[aria-pressed="true"]{background:var(--love);border-color:var(--love);color:#fff}
+@media(prefers-color-scheme:dark){.roles button[aria-pressed="true"]{color:#2a0a16}}
+#codeShow{font-size:24px;font-weight:700;letter-spacing:2px;border:3px dashed var(--love);border-radius:12px;padding:12px;word-break:break-all;background:var(--card)}
+#setupError{font-weight:700;color:var(--warn);min-height:1.4em}
+#status{font-size:15px;font-weight:700;text-align:center;margin-top:18px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
+#status.ok{border-color:var(--ok);color:var(--ok)}
+#status.warn{border-color:var(--warn);color:var(--warn)}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13px;word-break:break-all;border:2px dashed var(--line);border-radius:10px;padding:10px;margin-top:8px}
+#version{position:fixed;right:10px;bottom:calc(8px + env(safe-area-inset-bottom));font-size:12px;font-weight:700;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:99px;padding:2px 9px;z-index:6}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:reduce){.rail span{animation:none;left:45%}}
+</style>
+</head>
+<body>
+
+<div id="setup">
+  <div class="box">
+    <h2>♥ 我們的小通道</h2>
+    <p>桃園 ↔ 台中，互傳照片和小紙條</p>
+    <div class="tabs" role="tablist">
+      <button type="button" id="tabCreate" aria-selected="true">建立小通道</button>
+      <button type="button" id="tabJoin" aria-selected="false">輸入配對碼加入</button>
+    </div>
+    <p><strong>我是哪一邊？</strong></p>
+    <div class="roles">
+      <button type="button" data-role="桃園" aria-pressed="true">📍 我在桃園</button>
+      <button type="button" data-role="台中" aria-pressed="false">📍 我在台中</button>
+    </div>
+
+    <div id="createPanel">
+      <button type="button" class="love" id="createBtn" style="width:100%">建立我們的小通道</button>
+      <div id="codeArea" hidden>
+        <p>把這組配對碼傳給對方（用 LINE 私訊，不要公開貼）：</p>
+        <p id="codeShow"></p>
+        <div class="row">
+          <button type="button" class="grow" id="copyCodeBtn">複製配對碼</button>
+          <button type="button" class="love grow" id="enterBtn">我傳好了，進入 →</button>
+        </div>
+      </div>
+    </div>
+
+    <form id="joinPanel" hidden>
+      <input id="joinCode" class="grow" style="width:100%;text-align:center;font-size:19px;letter-spacing:2px"
+             placeholder="輸入對方給的配對碼" autocomplete="off" autocapitalize="characters">
+      <button class="love" style="width:100%;margin-top:10px">加入小通道</button>
+    </form>
+
+    <p id="setupError" role="alert"></p>
+    <button type="button" id="previewBtn" hidden>先看預覽（尚未連上雲端）</button>
+  </div>
+</div>
+
+<div class="route">桃園<div class="rail"><span>🚄</span></div>台中</div>
+<p id="count">還沒設定見面日</p>
+
+<section class="card" id="installCard" hidden>
+  <h3 id="installTitle">📲 把小通道放到主畫面</h3>
+  <div id="installBody"></div>
+  <button type="button" class="love" id="installBtn" hidden style="margin-top:10px">安裝到主畫面</button>
+</section>
+
+<div class="photos"><div class="photo" id="p桃園"></div><div class="photo" id="p台中"></div></div>
+<div class="row">
+  <label class="btn grow">📷 傳今日照片<input type="file" id="file" accept="image/*" hidden></label>
+  <button class="love grow" id="miss" type="button">♥ 想你</button>
+</div>
+<div class="row moods">
+  <button type="button" data-m="☀️ 早安">☀️ 早安</button>
+  <button type="button" data-m="🍜 吃飯沒">🍜 吃飯沒</button>
+  <button type="button" data-m="🥱 好累">🥱 好累</button>
+  <button type="button" data-m="🌙 晚安">🌙 晚安</button>
+</div>
+<form class="row" id="send"><input class="grow" id="text" placeholder="寫張小紙條" maxlength="300"><button>傳送</button></form>
+<div class="row"><label class="grow" for="date"><strong>下次見面</strong></label><input type="date" id="date"></div>
+<div id="notes"></div>
+
+<section class="card">
+  <h3>🔔 推播通知</h3>
+  <p id="notifState">尚未開啟通知。開啟後，對方傳照片或紙條時手機會跳通知。</p>
+  <button type="button" class="love" id="notifBtn" style="margin-top:10px">開啟通知</button>
+</section>
+
+<section class="card">
+  <h3>🧩 我的桌面小工具</h3>
+  <p>iPhone 用 Scriptable 把對方最新照片放到主畫面 2×2 小工具。先產生 token，再照 README 把腳本貼進 Scriptable。</p>
+  <p class="sub">⚠ 取捨先講清楚：小通道本體的訊息是端到端加密的；但小工具快照（縮圖＋最新紙條）伺服器看得到。不想啟用就不要按，完全不影響傳訊息。</p>
+  <div class="row">
+    <button type="button" class="love grow" id="widgetTokenBtn">產生我的小工具 token</button>
+    <button type="button" id="widgetDisableBtn">停用</button>
+  </div>
+  <div id="widgetInfo" hidden>
+    <p style="margin-top:10px"><strong>TOKEN</strong>（貼進 Scriptable 腳本頂部）：</p>
+    <p class="mono" id="widgetTokenText"></p>
+    <button type="button" id="copyTokenBtn">複製 token</button>
+    <p style="margin-top:10px"><strong>WIDGET_URL</strong>：</p>
+    <p class="mono" id="widgetUrlText"></p>
+    <button type="button" id="copyWidgetUrlBtn">複製 WIDGET_URL</button>
+  </div>
+</section>
+
+<section class="card">
+  <h3>🔑 配對與本機</h3>
+  <p id="pairInfo">尚未配對</p>
+  <div class="row">
+    <button type="button" class="grow" id="copyPairCodeBtn">複製配對碼</button>
+    <button type="button" id="resetBtn">重設本機配對</button>
+  </div>
+  <p class="sub">配對碼等於鑰匙，只用私訊傳給對方，不要公開貼。換手機或清掉瀏覽器資料會失去身分，要重新建立配對。</p>
+</section>
+
+<p id="status" role="status">載入中…</p>
+<div id="version">v1</div>
+
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
+<script>
+"use strict";
+const CFG = window.TAO_TC_CONFIG || {};
+const SUPABASE_URL = (CFG.SUPABASE_URL || "").trim();
+const SUPABASE_ANON_KEY = (CFG.SUPABASE_ANON_KEY || "").trim();
+const VAPID_PUBLIC_KEY = (CFG.VAPID_PUBLIC_KEY || "").trim();
+const CLOUD = Boolean(SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase);
+// publishable key（sb_publishable_ 開頭）直接給 createClient 即可，
+// supabase-js 會自己把金鑰放 apikey header、登入後改帶使用者 JWT。
+const db = CLOUD ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+const $ = (id) => document.getElementById(id);
+const enc = new TextEncoder();
+const dec = new TextDecoder();
+const store = {
+  get(k) { try { return localStorage.getItem("taoTc." + k); } catch { return null; } },
+  set(k, v) { try { localStorage.setItem("taoTc." + k, v); } catch {} },
+  del(k) { try { localStorage.removeItem("taoTc." + k); } catch {} },
+};
+
+let me = "桃園";          // 我的角色
+let pairId = null;
+let pairCode = "";        // 正規化後（大寫英數，無連字號）
+let userId = null;
+let aesKey = null;
+let preview = false;
+let posts = [];
+const seen = new Set();
+const thumbCache = new Map();
+let lastSnapshotSig = "";
+let snapshotTimer = null;
+let deferredInstall = null;
+
+const partnerRole = () => (me === "桃園" ? "台中" : "桃園");
+
+function setStatus(text, kind) {
+  const el = $("status");
+  el.textContent = text;
+  el.className = kind || "";
+}
+function setSetupError(text) { $("setupError").textContent = text || ""; }
+
+// ---------- 編碼 / 雜湊 / 加密 ----------
+const b64 = (u) => { let s = ""; for (const x of u) s += String.fromCharCode(x); return btoa(s); };
+const unb64 = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
+const hex = (buf) => [...new Uint8Array(buf)].map((x) => x.toString(16).padStart(2, "0")).join("");
+async function sha256Hex(text) {
+  return hex(await crypto.subtle.digest("SHA-256", enc.encode(text)));
+}
+function normalizeCode(raw) {
+  return String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+}
+function formatCode(code) {
+  return code.replace(/(.{4})(?=.)/g, "$1-");
+}
+function generatePairCode() {
+  // 32 個易讀字元（去掉 0/O/1/I/L），16 碼 = 80 bits 熵
+  const alphabet = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+  const rand = crypto.getRandomValues(new Uint8Array(16));
+  return [...rand].map((x) => alphabet[x % alphabet.length]).join("");
+}
+function generateToken() {
+  const rand = crypto.getRandomValues(new Uint8Array(32));
+  return b64(rand).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+async function deriveKey(code) {
+  const base = await crypto.subtle.importKey("raw", enc.encode(code), "PBKDF2", false, ["deriveBits"]);
+  const bits = await crypto.subtle.deriveBits(
+    { name: "PBKDF2", hash: "SHA-256", salt: enc.encode("tao-tc-v1"), iterations: 200000 },
+    base, 256
+  );
+  return crypto.subtle.importKey("raw", bits, "AES-GCM", false, ["encrypt", "decrypt"]);
+}
+async function encryptPost(obj) {
+  const iv = crypto.getRandomValues(new Uint8Array(12));
+  const cipher = new Uint8Array(
+    await crypto.subtle.encrypt({ name: "AES-GCM", iv }, aesKey, enc.encode(JSON.stringify(obj)))
+  );
+  const all = new Uint8Array(12 + cipher.length);
+  all.set(iv); all.set(cipher, 12);
+  return b64(all);
+}
+async function decryptPost(body) {
+  const raw = unb64(body);
+  const plain = await crypto.subtle.decrypt(
+    { name: "AES-GCM", iv: raw.slice(0, 12) }, aesKey, raw.slice(12)
+  );
+  return JSON.parse(dec.decode(plain));
+}
+
+// ---------- Supabase 身分 ----------
+async function ensureAuth() {
+  const { data } = await db.auth.getSession();
+  if (data.session) { userId = data.session.user.id; return; }
+  const { data: signed, error } = await db.auth.signInAnonymously();
+  if (error) throw new Error("匿名登入失敗：請確認 Supabase 後台已開啟 Anonymous sign-ins");
+  userId = signed.user.id;
+}
+function friendlyRpcError(error) {
+  const msg = String(error?.message || error || "");
+  if (msg.includes("role_taken")) return "⚠ 這個角色已經被佔用了，請選另一邊，或確認配對碼沒打錯。";
+  if (msg.includes("pair_full")) return "⚠ 這個小通道已經有兩個人了，不能再加入。";
+  if (msg.includes("pair_not_found")) return "⚠ 找不到這個配對碼，請檢查有沒有打錯。";
+  if (msg.includes("already_member_other_role")) return "⚠ 你已經用另一邊的身分加入這個小通道了。";
+  if (msg.includes("code_already_used")) return "⚠ 配對碼撞號，請再按一次建立。";
+  if (msg.includes("not_signed_in")) return "⚠ 尚未登入，請重新整理再試。";
+  return "⚠ 出錯了：" + msg;
+}
+
+// ---------- 配對流程 ----------
+let setupRole = "桃園";
+document.querySelectorAll("[data-role]").forEach((btn) => {
+  btn.onclick = () => {
+    setupRole = btn.dataset.role;
+    document.querySelectorAll("[data-role]").forEach((b) =>
+      b.setAttribute("aria-pressed", String(b === btn)));
+  };
+});
+function showSetupTab(which) {
+  $("tabCreate").setAttribute("aria-selected", String(which === "create"));
+  $("tabJoin").setAttribute("aria-selected", String(which === "join"));
+  $("createPanel").hidden = which !== "create";
+  $("joinPanel").hidden = which !== "join";
+  setSetupError("");
+}
+$("tabCreate").onclick = () => showSetupTab("create");
+$("tabJoin").onclick = () => showSetupTab("join");
+
+$("createBtn").onclick = async () => {
+  if (!CLOUD) { setSetupError("⚠ 尚未連上雲端（config.js 還沒填），只能先看預覽。"); return; }
+  $("createBtn").disabled = true;
+  setSetupError("");
+  try {
+    await ensureAuth();
+    for (let attempt = 0; attempt < 3; attempt++) {
+      const code = generatePairCode();
+      const { data, error } = await db.rpc("create_pair", {
+        p_code_hash: await sha256Hex(code),
+        p_role: setupRole,
+      });
+      if (!error) {
+        pairCode = code; pairId = data; me = setupRole;
+        $("codeShow").textContent = formatCode(code);
+        $("codeArea").hidden = false;
+        $("createBtn").hidden = true;
+        return;
+      }
+      if (!String(error.message).includes("code_already_used")) throw error;
+    }
+    throw new Error("code_already_used");
+  } catch (e) {
+    setSetupError(friendlyRpcError(e));
+  } finally {
+    $("createBtn").disabled = false;
+  }
+};
+$("enterBtn").onclick = () => enterApp();
+$("joinPanel").onsubmit = async (e) => {
+  e.preventDefault();
+  if (!CLOUD) { setSetupError("⚠ 尚未連上雲端（config.js 還沒填），只能先看預覽。"); return; }
+  const code = normalizeCode($("joinCode").value);
+  if (code.length < 12) { setSetupError("⚠ 配對碼看起來太短，請確認有沒有複製完整。"); return; }
+  setSetupError("");
+  try {
+    await ensureAuth();
+    const { data, error } = await db.rpc("join_pair", {
+      p_code_hash: await sha256Hex(code),
+      p_role: setupRole,
+    });
+    if (error) throw error;
+    pairCode = code; pairId = data; me = setupRole;
+    await enterApp();
+  } catch (err) {
+    setSetupError(friendlyRpcError(err));
+  }
+};
+$("previewBtn").onclick = async () => {
+  preview = true; me = setupRole; pairCode = "PREVIEW";
+  await enterApp();
+};
+
+async function enterApp() {
+  aesKey = await deriveKey(pairCode || "PREVIEW");
+  if (!preview) {
+    store.set("code", pairCode);
+    store.set("role", me);
+    store.set("pairId", pairId);
+  }
+  $("setup").hidden = true;
+  $("pairInfo").textContent = preview
+    ? "👀 預覽模式：尚未連上雲端，對方收不到。"
+    : "✓ 已配對，我是" + me + "。配對碼：" + formatCode(pairCode);
+  render();
+  updateInstallGuide();
+  refreshNotifState();
+  showStoredWidgetToken();
+  if (!preview && CLOUD) {
+    subscribeRealtime();
+    await refresh();
+    await checkPartner();
+  } else {
+    setStatus("👀 預覽模式：尚未連上雲端，對方收不到。填好 config.js 後重新整理。", "warn");
+  }
+}
+
+async function checkPartner() {
+  if (!CLOUD || !pairId) return;
+  const { data, error } = await db.from("members").select("role").eq("pair_id", pairId);
+  if (error || !data) return;
+  if (data.length >= 2) setStatus("✓ 已連線，對方也在小通道裡，新訊息會自動出現。", "ok");
+  else setStatus("⏳ 已連線，等對方用配對碼加入（在下方「配對與本機」可複製配對碼）。", "warn");
+}
+
+// ---------- 訊息 ----------
+function subscribeRealtime() {
+  db.channel("pair-" + pairId)
+    .on("postgres_changes",
+      { event: "INSERT", schema: "public", table: "posts", filter: "pair_id=eq." + pairId },
+      async (payload) => {
+        const added = await addPost(payload.new, true);
+        if (added) { render(); scheduleSnapshotSync(); }
+      })
+    .subscribe((s) => {
+      if (s === "SUBSCRIBED") refresh();
+    });
+}
+async function addPost(row, live) {
+  if (seen.has(row.id)) return false;
+  try {
+    const d = await decryptPost(row.body);
+    seen.add(row.id);
+    posts.push({ ...d, t: Date.parse(row.created_at) || Date.now() });
+    if (live && d.type === "miss" && d.who !== me) hearts();
+    return true;
+  } catch {
+    return false; // 解不開的（不該發生）直接略過
+  }
+}
+async function refresh() {
+  if (!CLOUD || !pairId || preview) return;
+  const { data, error } = await db.from("posts")
+    .select("*").eq("pair_id", pairId)
+    .order("created_at", { ascending: false }).limit(150);
+  if (error) { setStatus("⚠ 讀取失敗，請檢查 Supabase 設定與網路。", "warn"); return; }
+  let changed = false;
+  for (const row of data) changed = (await addPost(row, false)) || changed;
+  render();
+  if (changed) scheduleSnapshotSync();
+}
+
+async function post(type, value) {
+  const d = { who: me, type, value };
+  if (preview || !CLOUD) {
+    posts.push({ ...d, t: Date.now() });
+    render();
+    return true;
+  }
+  const body = await encryptPost(d);
+  if (body.length >= 590000) {
+    setStatus("⚠ 這張照片太大了，壓縮後還是超過上限，換一張試試。", "warn");
+    return false;
+  }
+  const { error } = await db.from("posts").insert({ pair_id: pairId, sender: userId, body });
+  if (error) {
+    setStatus("⚠ 傳送失敗，請檢查網路後再試一次。", "warn");
+    return false;
+  }
+  // 推播通知對方（Edge Function 沒部署時訊息照樣送出，只在狀態列提醒）
+  notifyPartner(type);
+  return true;
+}
+async function notifyPartner(type) {
+  try {
+    const { error } = await db.functions.invoke("send-push", {
+      body: { pair_id: pairId, kind: type },
+    });
+    if (error) throw error;
+  } catch {
+    setStatus("✓ 訊息已送出；⚠ 推播沒送出（send-push 可能還沒部署，或對方還沒開啟通知）。", "warn");
+  }
+}
+
+// ---------- 畫面 ----------
+function countdownText() {
+  const d = [...posts].reverse().find((x) => x.type === "date");
+  if (!d) return "還沒設定見面日";
+  const days = Math.round((new Date(d.value + "T00:00") - new Date().setHours(0, 0, 0, 0)) / 864e5);
+  if (days > 0) return "再 " + days + " 天見面";
+  if (days === 0) return "今天見面！";
+  return "設定下一次見面吧";
+}
+function render() {
+  posts.sort((a, b) => a.t - b.t);
+  const last = (f) => posts.filter(f).pop();
+  for (const w of ["桃園", "台中"]) {
+    const p = last((x) => x.type === "photo" && x.who === w);
+    const box = $("p" + w);
+    box.textContent = p ? "" : "📷 等一張照片";
+    if (p && String(p.value).startsWith("data:image/")) {
+      const img = new Image();
+      img.src = p.value;
+      img.alt = w + "的最新照片";
+      box.append(img);
+    }
+    const tag = document.createElement("b");
+    tag.textContent = "📍 " + w + (w === me ? "（我）" : "");
+    box.append(tag);
+  }
+  $("count").textContent = countdownText();
+  const d = last((x) => x.type === "date");
+  if (d) $("date").value = d.value;
+  $("notes").replaceChildren(
+    ...posts.filter((x) => x.type === "text" || x.type === "miss").slice(-30).reverse().map((x) => {
+      const el = document.createElement("div");
+      el.className = "n" + (x.who === me ? " me" : "");
+      const who = document.createElement("small");
+      who.textContent = x.who === me ? "我（" + x.who + "）" : x.who;
+      el.append(who, document.createTextNode(x.type === "miss" ? "♥ 想你了" : x.value));
+      return el;
+    })
+  );
+}
+function hearts() {
+  for (let i = 0; i < 14; i++) setTimeout(() => {
+    const h = document.createElement("div");
+    h.className = "heart"; h.textContent = "♥";
+    h.style.left = Math.random() * 90 + "vw";
+    document.body.append(h);
+    setTimeout(() => h.remove(), 2300);
+  }, i * 90);
+}
+
+$("send").onsubmit = async (e) => {
+  e.preventDefault();
+  const v = $("text").value.trim();
+  if (v && (await post("text", v))) $("text").value = "";
+};
+document.querySelectorAll("[data-m]").forEach((b) => {
+  b.onclick = () => post("text", b.dataset.m);
+});
+$("miss").onclick = () => { hearts(); post("miss", ""); };
+$("date").onchange = (e) => { if (e.target.value) post("date", e.target.value); };
+
+$("file").onchange = async (e) => {
+  const f = e.target.files[0];
+  e.target.value = "";
+  if (!f) return;
+  try {
+    const dataUrl = await compressPhoto(f);
+    if (!dataUrl) {
+      setStatus("⚠ 這張照片太大了，壓縮後還是超過上限，換一張試試。", "warn");
+      return;
+    }
+    await post("photo", dataUrl);
+  } catch {
+    setStatus("⚠ 照片讀取失敗，換一張試試。", "warn");
+  }
+};
+async function compressPhoto(file) {
+  const img = await createImageBitmap(file);
+  // 720px / JPEG 0.65 起，太大就逐步縮小，確保加密後在 600000 字元限制內
+  for (const [maxSide, quality] of [[720, 0.65], [560, 0.55], [420, 0.5]]) {
+    const s = Math.min(1, maxSide / Math.max(img.width, img.height));
+    const canvas = document.createElement("canvas");
+    canvas.width = Math.round(img.width * s);
+    canvas.height = Math.round(img.height * s);
+    canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+    const url = canvas.toDataURL("image/jpeg", quality);
+    if (url.length <= 430000) return url;
+  }
+  return null;
+}
+function makeThumb(dataUrl) {
+  if (thumbCache.has(dataUrl)) return Promise.resolve(thumbCache.get(dataUrl));
+  return new Promise((resolve) => {
+    const img = new Image();
+    img.onload = () => {
+      const s = Math.min(1, 360 / Math.max(img.width, img.height));
+      const canvas = document.createElement("canvas");
+      canvas.width = Math.round(img.width * s);
+      canvas.height = Math.round(img.height * s);
+      canvas.getContext("2d").drawImage(img, 0, 0, canvas.width, canvas.height);
+      const url = canvas.toDataURL("image/jpeg", 0.6);
+      thumbCache.set(dataUrl, url);
+      resolve(url);
+    };
+    img.onerror = () => resolve(null);
+    img.src = dataUrl;
+  });
+}
+
+// ---------- 小工具快照 ----------
+function latestNoteText(who) {
+  const n = [...posts].reverse().find(
+    (x) => x.who === who && (x.type === "text" || x.type === "miss"));
+  if (!n) return null;
+  return n.type === "miss" ? "♥ 想你了" : n.value;
+}
+function scheduleSnapshotSync() {
+  if (preview || !CLOUD || !pairId) return;
+  clearTimeout(snapshotTimer);
+  snapshotTimer = setTimeout(syncSnapshots, 800);
+}
+async function syncSnapshots() {
+  // 把「某人最新照片縮圖＋紙條」寫到對方角色的小工具快照。
+  // 伺服器只在對方已啟用小工具時才寫入，沒啟用就不存任何明文。
+  const countdown = countdownText();
+  const payloads = [];
+  for (const [from, to] of [[me, partnerRole()], [partnerRole(), me]]) {
+    const photoPost = [...posts].reverse().find((x) => x.who === from && x.type === "photo");
+    const thumb = photoPost ? await makeThumb(photoPost.value) : null;
+    payloads.push({
+      p_pair_id: pairId,
+      p_target_role: to,
+      p_photo: thumb,
+      p_note: latestNoteText(from),
+      p_countdown: countdown,
+    });
+  }
+  const sig = JSON.stringify(payloads.map((p) => [p.p_target_role, p.p_photo?.length, p.p_note, p.p_countdown]));
+  if (sig === lastSnapshotSig) return;
+  lastSnapshotSig = sig;
+  for (const p of payloads) {
+    try { await db.rpc("upsert_widget_snapshot", p); } catch {}
+  }
+}
+
+// ---------- 推播 ----------
+function urlBase64ToUint8Array(base64) {
+  const padding = "=".repeat((4 - (base64.length % 4)) % 4);
+  const raw = atob((base64 + padding).replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(raw, (c) => c.charCodeAt(0));
+}
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+const isStandalone = () =>
+  window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+
+async function refreshNotifState() {
+  const el = $("notifState");
+  if (preview || !CLOUD) { el.textContent = "👀 預覽模式還不能開通知，連上雲端後再開。"; return; }
+  if (!("serviceWorker" in navigator) || !("PushManager" in window)) {
+    el.textContent = isIOS && !isStandalone()
+      ? "⚠ iPhone 要先「加入主畫面」、從主畫面圖示打開，才能開啟通知（步驟在上方卡片）。"
+      : "⚠ 這個瀏覽器不支援推播通知。";
+    return;
+  }
+  if (Notification.permission === "denied") {
+    el.textContent = "⚠ 通知被封鎖了，請到手機設定裡允許這個 app 的通知。";
+    return;
+  }
+  try {
+    const reg = await navigator.serviceWorker.ready;
+    const sub = await reg.pushManager.getSubscription();
+    el.textContent = sub
+      ? "✓ 通知已開啟，對方傳東西來會跳通知。"
+      : "尚未開啟通知。開啟後，對方傳照片或紙條時手機會跳通知。";
+    $("notifBtn").textContent = sub ? "重新確認通知" : "開啟通知";
+  } catch {
+    el.textContent = "尚未開啟通知。";
+  }
+}
+// 推播金鑰：config 有填就用 config；留空時向 send-push 拿
+// （金鑰由 Edge Function 自動產生保管，前端只拿 public key）。
+let cachedVapidKey = "";
+async function getVapidPublicKey() {
+  if (VAPID_PUBLIC_KEY) return VAPID_PUBLIC_KEY;
+  if (cachedVapidKey) return cachedVapidKey;
+  const { data, error } = await db.functions.invoke("send-push", { method: "GET" });
+  if (error || !data || !data.publicKey) {
+    throw new Error("拿不到推播金鑰（send-push 可能還沒部署），請稍後再試。");
+  }
+  cachedVapidKey = String(data.publicKey);
+  return cachedVapidKey;
+}
+$("notifBtn").onclick = async () => {
+  if (preview || !CLOUD) { setStatus("👀 預覽模式還不能開通知。", "warn"); return; }
+  if (isIOS && !isStandalone()) {
+    setStatus("⚠ iPhone 請先用 Safari「加入主畫面」，再從主畫面圖示打開來開通知。", "warn");
+    return;
+  }
+  try {
+    const permission = await Notification.requestPermission();
+    if (permission !== "granted") {
+      setStatus("⚠ 沒有允許通知，對方傳東西時不會跳提醒。", "warn");
+      refreshNotifState();
+      return;
+    }
+    const vapidKey = await getVapidPublicKey();
+    const reg = await navigator.serviceWorker.register("sw.js");
+    await navigator.serviceWorker.ready;
+    let sub = await reg.pushManager.getSubscription();
+    if (!sub) {
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(vapidKey),
+      });
+    }
+    let json = sub.toJSON();
+    let { error } = await db.from("push_subscriptions").upsert(
+      { user_id: userId, pair_id: pairId, endpoint: json.endpoint, subscription: json },
+      { onConflict: "endpoint" }
+    );
+    if (error) {
+      // 同支手機重設配對後，舊 endpoint 屬於舊身分會被 RLS 擋下：
+      // 退訂後重新訂閱拿新 endpoint 再存一次。
+      await sub.unsubscribe();
+      sub = await reg.pushManager.subscribe({
+        userVisibleOnly: true,
+        applicationServerKey: urlBase64ToUint8Array(vapidKey),
+      });
+      json = sub.toJSON();
+      ({ error } = await db.from("push_subscriptions").upsert(
+        { user_id: userId, pair_id: pairId, endpoint: json.endpoint, subscription: json },
+        { onConflict: "endpoint" }
+      ));
+      if (error) throw error;
+    }
+    setStatus("✓ 通知已開啟。", "ok");
+    refreshNotifState();
+  } catch (e) {
+    setStatus("⚠ 開啟通知失敗：" + (e.message || e), "warn");
+  }
+};
+
+// ---------- 小工具 token ----------
+function widgetUrl() {
+  return SUPABASE_URL.replace(/\/$/, "") + "/functions/v1/widget-latest";
+}
+function showWidgetInfo(token) {
+  $("widgetInfo").hidden = false;
+  $("widgetTokenText").textContent = token;
+  $("widgetUrlText").textContent = widgetUrl();
+}
+function showStoredWidgetToken() {
+  const token = store.get("widgetToken");
+  if (token && CLOUD && !preview) showWidgetInfo(token);
+}
+$("widgetTokenBtn").onclick = async () => {
+  if (preview || !CLOUD) { setStatus("👀 預覽模式還不能產生小工具 token。", "warn"); return; }
+  try {
+    const token = generateToken();
+    const { error } = await db.rpc("set_widget_token", {
+      p_pair_id: pairId,
+      p_token_hash: await sha256Hex(token),
+    });
+    if (error) throw error;
+    store.set("widgetToken", token);
+    showWidgetInfo(token);
+    lastSnapshotSig = "";
+    scheduleSnapshotSync();
+    setStatus("✓ 小工具 token 已產生，照 README 貼進 Scriptable。舊 token 已失效。", "ok");
+  } catch (e) {
+    setStatus("⚠ 產生 token 失敗：" + (e.message || e), "warn");
+  }
+};
+$("widgetDisableBtn").onclick = async () => {
+  if (preview || !CLOUD) return;
+  try {
+    const { error } = await db.rpc("disable_widget", { p_pair_id: pairId });
+    if (error) throw error;
+    store.del("widgetToken");
+    $("widgetInfo").hidden = true;
+    setStatus("✓ 小工具已停用，伺服器上的明文快照已清除。", "ok");
+  } catch (e) {
+    setStatus("⚠ 停用失敗：" + (e.message || e), "warn");
+  }
+};
+
+// ---------- 複製 / 重設 ----------
+async function copyText(text, okMsg) {
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus("✓ " + okMsg, "ok");
+  } catch {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    document.body.append(ta);
+    ta.select();
+    document.execCommand("copy");
+    ta.remove();
+    setStatus("✓ " + okMsg, "ok");
+  }
+}
+$("copyCodeBtn").onclick = () => copyText(formatCode(pairCode), "配對碼已複製，傳給對方吧。");
+$("copyPairCodeBtn").onclick = () =>
+  pairCode ? copyText(formatCode(pairCode), "配對碼已複製。") : setStatus("⚠ 還沒有配對碼。", "warn");
+$("copyTokenBtn").onclick = () => copyText($("widgetTokenText").textContent, "token 已複製。");
+$("copyWidgetUrlBtn").onclick = () => copyText(widgetUrl(), "WIDGET_URL 已複製。");
+$("resetBtn").onclick = async () => {
+  if (!confirm("重設後，這支手機會離開目前的小通道，需要重新建立或重新加入。確定嗎？")) return;
+  store.del("code"); store.del("role"); store.del("pairId"); store.del("widgetToken");
+  if (CLOUD) { try { await db.auth.signOut(); } catch {} }
+  location.reload();
+};
+
+// ---------- 安裝引導 ----------
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstall = e;
+  updateInstallGuide();
+});
+function updateInstallGuide() {
+  const card = $("installCard");
+  if (isStandalone()) { card.hidden = true; return; }
+  card.hidden = false;
+  if (isIOS) {
+    $("installTitle").textContent = "📲 iPhone：先加入主畫面";
+    $("installBody").innerHTML =
+      "<ol><li>用 <strong>Safari</strong> 開這個頁面</li>" +
+      "<li>點下方「分享」按鈕</li>" +
+      "<li>選「<strong>加入主畫面</strong>」→「新增」</li>" +
+      "<li>之後都從<strong>主畫面圖示</strong>打開，再按下方「開啟通知」</li></ol>" +
+      "<p class='sub'>iPhone 只有加入主畫面後才能收到推播通知。</p>";
+    $("installBtn").hidden = true;
+  } else {
+    $("installTitle").textContent = "📲 Android：安裝到主畫面";
+    $("installBody").innerHTML = deferredInstall
+      ? "<p>點下方按鈕安裝，之後從主畫面圖示打開，再開啟通知。</p>"
+      : "<p>用 Chrome 開啟，點右上角選單 →「安裝應用程式」或「加入主畫面」，之後從圖示打開，再開啟通知。</p>";
+    $("installBtn").hidden = !deferredInstall;
+  }
+}
+$("installBtn").onclick = async () => {
+  if (!deferredInstall) return;
+  deferredInstall.prompt();
+  await deferredInstall.userChoice;
+  deferredInstall = null;
+  updateInstallGuide();
+};
+
+// ---------- 啟動 ----------
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden && !preview) { refresh(); checkPartner(); }
+});
+(async function init() {
+  updateInstallGuide();
+  if ("serviceWorker" in navigator) {
+    try { await navigator.serviceWorker.register("sw.js"); } catch {}
+  }
+  if (!CLOUD) {
+    $("previewBtn").hidden = false;
+    setSetupError("👀 尚未連上雲端（config.js 還沒填），可以先看預覽。");
+    setStatus("👀 預覽模式：尚未連上雲端。", "warn");
+    return;
+  }
+  const savedCode = store.get("code");
+  const savedRole = store.get("role");
+  if (savedCode && savedRole) {
+    // 回訪：用存好的配對碼確認身分（join_pair 對已是成員的人是冪等的）
+    try {
+      await ensureAuth();
+      const { data, error } = await db.rpc("join_pair", {
+        p_code_hash: await sha256Hex(normalizeCode(savedCode)),
+        p_role: savedRole,
+      });
+      if (error) throw error;
+      pairCode = normalizeCode(savedCode);
+      pairId = data;
+      me = savedRole;
+      setupRole = savedRole;
+      document.querySelectorAll("[data-role]").forEach((b) =>
+        b.setAttribute("aria-pressed", String(b.dataset.role === savedRole)));
+      await enterApp();
+      return;
+    } catch (e) {
+      setSetupError("⚠ 之前的配對進不去了（可能換了手機或清過資料）。" +
+        "可以重新建立一個小通道，或按主畫面下方的「重設本機配對」後再加入。");
+      $("setup").hidden = false;
+      return;
+    }
+  }
+  setStatus("先建立小通道，或輸入對方給的配對碼加入。");
+})();
+</script>
+</body>
+</html>

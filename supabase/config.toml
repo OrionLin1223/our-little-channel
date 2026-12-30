@@ -1,0 +1,10 @@
+# Supabase CLI 設定（部署 Edge Functions 時使用）
+# widget-latest 用 widget token 驗證，不用 Supabase JWT，所以關閉 verify_jwt。
+# send-push 也關閉：GET 只回傳 VAPID public key（本來就是公開的），
+# POST 由函式內部自己驗證呼叫者的登入 JWT 與成員身分。
+
+[functions.widget-latest]
+verify_jwt = false
+
+[functions.send-push]
+verify_jwt = false
