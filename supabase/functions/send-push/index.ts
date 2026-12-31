@@ -109,10 +109,10 @@ async function getOrCreateVapid(
 }
 
 const KIND_TEXT: Record<string, string> = {
-  photo: "傳來新照片 ♥",
-  text: "傳來一張小紙條 ♥",
-  miss: "說想你了 ♥",
-  date: "更新了見面日 ♥",
+  photo: "傳來新照片",
+  text: "傳來一張小紙條",
+  miss: "跟你打了個招呼",
+  date: "更新了倒數日期",
 };
 
 Deno.serve(async (req: Request) => {
@@ -187,8 +187,8 @@ Deno.serve(async (req: Request) => {
   }
   webpush.setVapidDetails(vapidSubject, vapid.publicKey, vapid.privateKey);
   const payload = JSON.stringify({
-    title: "桃園－台中",
-    body: caller.role + KIND_TEXT[kind],
+    title: "小通道",
+    body: "對方" + KIND_TEXT[kind],
     url: "./",
   });
 

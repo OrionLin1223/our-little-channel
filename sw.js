@@ -72,9 +72,9 @@ self.addEventListener("push", (event) => {
   } catch {
     data = { body: event.data ? event.data.text() : "" };
   }
-  const title = data.title || "桃園－台中";
+  const title = data.title || "小通道";
   const options = {
-    body: data.body || "有新的訊息 ♥",
+    body: data.body || "有新的訊息",
     icon: "icons/icon-192.png",
     badge: "icons/icon-192.png",
     tag: "tao-tc",

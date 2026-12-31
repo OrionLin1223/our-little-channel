@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="桃園台中">
-<meta name="theme-color" content="#27365c">
-<title>桃園－台中，我們的小通道</title>
+<meta name="apple-mobile-web-app-title" content="小通道">
+<meta name="theme-color" content="#33475e">
+<title>小通道</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light;--bg:#cfe4f7;--bg2:#ffe3dc;--card:#fffdfb;--ink:#1d2a4d;--sub:#3d4a70;--love:#c21847;--line:#7d8db3;--tape:#ffd98ecc;--ok:#0b6e2f;--warn:#8a4b00}
-@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#141a38;--bg2:#3a2444;--card:#252c4d;--ink:#f5f2ff;--sub:#ccd0ea;--love:#ff8fab;--line:#8b96c4;--tape:#c9a45c99;--ok:#7be495;--warn:#ffcf87}}
+:root{color-scheme:light;--bg:#e9edf1;--bg2:#f3efe7;--card:#fdfcf9;--ink:#22303e;--sub:#46586a;--love:#3f5f7a;--line:#8a99a8;--tape:#d8cfb8cc;--ok:#0b6e2f;--warn:#8a4b00}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#161a20;--bg2:#20242c;--card:#242a33;--ink:#eef1f4;--sub:#c3ccd6;--love:#8fb3cc;--line:#7d8b9a;--tape:#8a7f63aa;--ok:#7be495;--warn:#ffcf87}}
 *{box-sizing:border-box;margin:0}
 body{font-family:"LXGW WenKai TC","PingFang TC","Microsoft JhengHei",sans-serif;background:linear-gradient(var(--bg),var(--bg2)) fixed;color:var(--ink);min-height:100vh;padding:calc(20px + env(safe-area-inset-top)) 16px calc(36px + env(safe-area-inset-bottom));max-width:480px;margin:auto}
 .route{display:flex;align-items:center;gap:10px;font-size:26px;font-weight:700}
@@ -35,13 +35,13 @@ button:active,.btn:active{transform:scale(.96)}
 button:focus-visible,input:focus-visible,.btn:focus-within{outline:3px solid var(--ink);outline-offset:2px}
 button:disabled{opacity:.55;cursor:wait}
 .love{background:var(--love);border-color:var(--love);color:#fff}
-@media(prefers-color-scheme:dark){.love{color:#2a0a16}}
+@media(prefers-color-scheme:dark){.love{color:#12202e}}
 .grow{flex:1;min-width:0}
 .moods button{flex:1;padding:8px 2px;font-size:14px}
 #notes{margin-top:20px;display:flex;flex-direction:column;gap:10px}
 .n{background:var(--card);border:2px solid var(--line);padding:10px 15px;border-radius:18px 18px 18px 4px;max-width:80%;align-self:flex-start;overflow-wrap:anywhere}
 .n.me{align-self:flex-end;background:var(--love);border-color:var(--love);color:#fff;border-radius:18px 18px 4px 18px}
-@media(prefers-color-scheme:dark){.n.me{color:#2a0a16}}
+@media(prefers-color-scheme:dark){.n.me{color:#12202e}}
 .n small{display:block;font-size:12px;font-weight:700;opacity:.85}
 .heart{position:fixed;bottom:0;font-size:36px;color:var(--love);animation:up 2.2s ease-out forwards;pointer-events:none;z-index:5}
 @keyframes up{to{transform:translateY(-80vh) rotate(25deg);opacity:0}}
@@ -57,7 +57,7 @@ button:disabled{opacity:.55;cursor:wait}
 .tabs button[aria-selected="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .roles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .roles button[aria-pressed="true"]{background:var(--love);border-color:var(--love);color:#fff}
-@media(prefers-color-scheme:dark){.roles button[aria-pressed="true"]{color:#2a0a16}}
+
 #codeShow{font-size:24px;font-weight:700;letter-spacing:2px;border:3px dashed var(--love);border-radius:12px;padding:12px;word-break:break-all;background:var(--card)}
 #setupError{font-weight:700;color:var(--warn);min-height:1.4em}
 #status{font-size:15px;font-weight:700;text-align:center;margin-top:18px;padding:10px;border:2px solid var(--line);border-radius:12px;background:var(--card)}
@@ -73,20 +73,15 @@ button:disabled{opacity:.55;cursor:wait}
 
 <div id="setup">
   <div class="box">
-    <h2>♥ 我們的小通道</h2>
-    <p>桃園 ↔ 台中，互傳照片和小紙條</p>
+    <h2>小通道</h2>
+    <p>互傳照片和小紙條</p>
     <div class="tabs" role="tablist">
       <button type="button" id="tabCreate" aria-selected="true">建立小通道</button>
       <button type="button" id="tabJoin" aria-selected="false">輸入配對碼加入</button>
     </div>
-    <p><strong>我是哪一邊？</strong></p>
-    <div class="roles">
-      <button type="button" data-role="桃園" aria-pressed="true">📍 我在桃園</button>
-      <button type="button" data-role="台中" aria-pressed="false">📍 我在台中</button>
-    </div>
 
     <div id="createPanel">
-      <button type="button" class="love" id="createBtn" style="width:100%">建立我們的小通道</button>
+      <button type="button" class="love" id="createBtn" style="width:100%">建立小通道</button>
       <div id="codeArea" hidden>
         <p>把這組配對碼傳給對方（用 LINE 私訊，不要公開貼）：</p>
         <p id="codeShow"></p>
@@ -108,8 +103,8 @@ button:disabled{opacity:.55;cursor:wait}
   </div>
 </div>
 
-<div class="route">桃園<div class="rail"><span>🚄</span></div>台中</div>
-<p id="count">還沒設定見面日</p>
+<div class="route">小通道</div>
+<p id="count">還沒設定日期</p>
 
 <section class="card" id="installCard" hidden>
   <h3 id="installTitle">📲 把小通道放到主畫面</h3>
@@ -120,7 +115,7 @@ button:disabled{opacity:.55;cursor:wait}
 <div class="photos"><div class="photo" id="p桃園"></div><div class="photo" id="p台中"></div></div>
 <div class="row">
   <label class="btn grow">📷 傳今日照片<input type="file" id="file" accept="image/*" hidden></label>
-  <button class="love grow" id="miss" type="button">♥ 想你</button>
+  <button class="love grow" id="miss" type="button">👋 打個招呼</button>
 </div>
 <div class="row moods">
   <button type="button" data-m="☀️ 早安">☀️ 早安</button>
@@ -129,7 +124,7 @@ button:disabled{opacity:.55;cursor:wait}
   <button type="button" data-m="🌙 晚安">🌙 晚安</button>
 </div>
 <form class="row" id="send"><input class="grow" id="text" placeholder="寫張小紙條" maxlength="300"><button>傳送</button></form>
-<div class="row"><label class="grow" for="date"><strong>下次見面</strong></label><input type="date" id="date"></div>
+<div class="row"><label class="grow" for="date"><strong>倒數</strong></label><input type="date" id="date"></div>
 <div id="notes"></div>
 
 <section class="card">
@@ -167,7 +162,7 @@ button:disabled{opacity:.55;cursor:wait}
 </section>
 
 <p id="status" role="status">載入中…</p>
-<div id="version">v1</div>
+<div id="version">v2</div>
 
 <script src="config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.1/dist/umd/supabase.js"></script>
@@ -271,24 +266,19 @@ async function ensureAuth() {
 }
 function friendlyRpcError(error) {
   const msg = String(error?.message || error || "");
-  if (msg.includes("role_taken")) return "⚠ 這個角色已經被佔用了，請選另一邊，或確認配對碼沒打錯。";
+  if (msg.includes("role_taken")) return "⚠ 這個配對碼已經有人加入了，請確認配對碼沒打錯。";
   if (msg.includes("pair_full")) return "⚠ 這個小通道已經有兩個人了，不能再加入。";
   if (msg.includes("pair_not_found")) return "⚠ 找不到這個配對碼，請檢查有沒有打錯。";
-  if (msg.includes("already_member_other_role")) return "⚠ 你已經用另一邊的身分加入這個小通道了。";
+  if (msg.includes("already_member_other_role")) return "⚠ 你已經加入這個小通道了。";
   if (msg.includes("code_already_used")) return "⚠ 配對碼撞號，請再按一次建立。";
   if (msg.includes("not_signed_in")) return "⚠ 尚未登入，請重新整理再試。";
   return "⚠ 出錯了：" + msg;
 }
 
 // ---------- 配對流程 ----------
-let setupRole = "桃園";
-document.querySelectorAll("[data-role]").forEach((btn) => {
-  btn.onclick = () => {
-    setupRole = btn.dataset.role;
-    document.querySelectorAll("[data-role]").forEach((b) =>
-      b.setAttribute("aria-pressed", String(b === btn)));
-  };
-});
+// 角色只在後端區分兩個人，畫面上不顯示地點：建立者是 A、加入者是 B。
+const CREATOR_ROLE = "桃園";
+const JOINER_ROLE = "台中";
 function showSetupTab(which) {
   $("tabCreate").setAttribute("aria-selected", String(which === "create"));
   $("tabJoin").setAttribute("aria-selected", String(which === "join"));
@@ -309,10 +299,10 @@ $("createBtn").onclick = async () => {
       const code = generatePairCode();
       const { data, error } = await db.rpc("create_pair", {
         p_code_hash: await sha256Hex(code),
-        p_role: setupRole,
+        p_role: CREATOR_ROLE,
       });
       if (!error) {
-        pairCode = code; pairId = data; me = setupRole;
+        pairCode = code; pairId = data; me = CREATOR_ROLE;
         $("codeShow").textContent = formatCode(code);
         $("codeArea").hidden = false;
         $("createBtn").hidden = true;
@@ -338,17 +328,17 @@ $("joinPanel").onsubmit = async (e) => {
     await ensureAuth();
     const { data, error } = await db.rpc("join_pair", {
       p_code_hash: await sha256Hex(code),
-      p_role: setupRole,
+      p_role: JOINER_ROLE,
     });
     if (error) throw error;
-    pairCode = code; pairId = data; me = setupRole;
+    pairCode = code; pairId = data; me = JOINER_ROLE;
     await enterApp();
   } catch (err) {
     setSetupError(friendlyRpcError(err));
   }
 };
 $("previewBtn").onclick = async () => {
-  preview = true; me = setupRole; pairCode = "PREVIEW";
+  preview = true; me = CREATOR_ROLE; pairCode = "PREVIEW";
   await enterApp();
 };
 
@@ -362,7 +352,7 @@ async function enterApp() {
   $("setup").hidden = true;
   $("pairInfo").textContent = preview
     ? "👀 預覽模式：尚未連上雲端，對方收不到。"
-    : "✓ 已配對，我是" + me + "。配對碼：" + formatCode(pairCode);
+    : "✓ 已配對。配對碼：" + formatCode(pairCode);
   render();
   updateInstallGuide();
   refreshNotifState();
@@ -456,11 +446,11 @@ async function notifyPartner(type) {
 // ---------- 畫面 ----------
 function countdownText() {
   const d = [...posts].reverse().find((x) => x.type === "date");
-  if (!d) return "還沒設定見面日";
+  if (!d) return "還沒設定日期";
   const days = Math.round((new Date(d.value + "T00:00") - new Date().setHours(0, 0, 0, 0)) / 864e5);
-  if (days > 0) return "再 " + days + " 天見面";
-  if (days === 0) return "今天見面！";
-  return "設定下一次見面吧";
+  if (days > 0) return "還有 " + days + " 天";
+  if (days === 0) return "就是今天";
+  return "設定下一個日期吧";
 }
 function render() {
   posts.sort((a, b) => a.t - b.t);
@@ -472,11 +462,11 @@ function render() {
     if (p && String(p.value).startsWith("data:image/")) {
       const img = new Image();
       img.src = p.value;
-      img.alt = w + "的最新照片";
+      img.alt = (w === me ? "我" : "對方") + "的最新照片";
       box.append(img);
     }
     const tag = document.createElement("b");
-    tag.textContent = "📍 " + w + (w === me ? "（我）" : "");
+    tag.textContent = w === me ? "我" : "對方";
     box.append(tag);
   }
   $("count").textContent = countdownText();
@@ -487,8 +477,8 @@ function render() {
       const el = document.createElement("div");
       el.className = "n" + (x.who === me ? " me" : "");
       const who = document.createElement("small");
-      who.textContent = x.who === me ? "我（" + x.who + "）" : x.who;
-      el.append(who, document.createTextNode(x.type === "miss" ? "♥ 想你了" : x.value));
+      who.textContent = x.who === me ? "我" : "對方";
+      el.append(who, document.createTextNode(x.type === "miss" ? "👋 打了個招呼" : x.value));
       return el;
     })
   );
@@ -496,7 +486,7 @@ function render() {
 function hearts() {
   for (let i = 0; i < 14; i++) setTimeout(() => {
     const h = document.createElement("div");
-    h.className = "heart"; h.textContent = "♥";
+    h.className = "heart"; h.textContent = "✨";
     h.style.left = Math.random() * 90 + "vw";
     document.body.append(h);
     setTimeout(() => h.remove(), 2300);
@@ -567,7 +557,7 @@ function latestNoteText(who) {
   const n = [...posts].reverse().find(
     (x) => x.who === who && (x.type === "text" || x.type === "miss"));
   if (!n) return null;
-  return n.type === "miss" ? "♥ 想你了" : n.value;
+  return n.type === "miss" ? "👋 打了個招呼" : n.value;
 }
 function scheduleSnapshotSync() {
   if (preview || !CLOUD || !pairId) return;
